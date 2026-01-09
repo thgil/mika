@@ -49,7 +49,16 @@ main {
 }
 
 .profile-image {
+    margin-top: 2rem;
     margin-bottom: 3rem;
+}
+
+.profile-image img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--line);
 }
 
 .image-placeholder {
@@ -180,6 +189,7 @@ footer p {
         height: 8vh;
     }
 
+    .profile-image img,
     .image-placeholder {
         width: 150px;
         height: 150px;
