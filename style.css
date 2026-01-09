@@ -1,0 +1,226 @@
+/*
+ * Ma (間) - The beauty of negative space
+ * A minimalist approach honoring Japanese aesthetics
+ */
+
+:root {
+    --ink: #1a1a1a;
+    --paper: #fafafa;
+    --stone: #888;
+    --line: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 18px;
+}
+
+body {
+    font-family: 'Cormorant Garamond', 'Noto Sans JP', serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    font-weight: 300;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 12vh 2rem 8vh;
+    flex: 1;
+}
+
+/* Ma - The intentional empty space */
+.ma {
+    height: 12vh;
+}
+
+/* Profile Section */
+.profile {
+    text-align: center;
+}
+
+.profile-image {
+    margin-bottom: 3rem;
+}
+
+.image-placeholder {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background-color: var(--line);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+}
+
+.image-placeholder span {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+    color: var(--stone);
+    font-weight: 200;
+    letter-spacing: 0.3em;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: var(--stone);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+/* Biography */
+.bio {
+    text-align: center;
+}
+
+.bio p {
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
+.bio p:last-child {
+    margin-bottom: 0;
+}
+
+/* Services */
+.services {
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 3rem;
+}
+
+.service-list {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.service {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.service-name {
+    white-space: nowrap;
+}
+
+.service-line {
+    flex: 1;
+    border-bottom: 1px dotted var(--line);
+    margin: 0 1rem;
+    position: relative;
+    top: -4px;
+}
+
+.service-price {
+    white-space: nowrap;
+    color: var(--stone);
+}
+
+/* Contact */
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    color: var(--stone);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+footer p {
+    font-size: 0.8rem;
+    color: var(--stone);
+    letter-spacing: 0.2em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    html {
+        font-size: 16px;
+    }
+
+    main {
+        padding: 8vh 1.5rem 6vh;
+    }
+
+    .ma {
+        height: 8vh;
+    }
+
+    .image-placeholder {
+        width: 150px;
+        height: 150px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .service {
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .service-line {
+        display: none;
+    }
+
+    .service-price {
+        margin-top: 0.3rem;
+    }
+}
+
+/* Subtle animation on load */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main > section {
+    animation: fadeIn 1s ease-out both;
+}
+
+.profile { animation-delay: 0s; }
+.bio { animation-delay: 0.2s; }
+.services { animation-delay: 0.4s; }
+.contact { animation-delay: 0.6s; }
