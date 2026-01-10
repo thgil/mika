@@ -61,25 +61,6 @@ main {
     border: 1px solid var(--line);
 }
 
-.image-placeholder {
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    background-color: var(--line);
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--line);
-}
-
-.image-placeholder span {
-    font-family: 'Noto Sans JP', sans-serif;
-    font-size: 0.9rem;
-    color: var(--stone);
-    font-weight: 200;
-    letter-spacing: 0.3em;
-}
 
 h1 {
     font-size: 2rem;
@@ -163,6 +144,15 @@ h1 {
     color: var(--stone);
 }
 
+.contact a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
 /* Footer */
 footer {
     text-align: center;
@@ -189,8 +179,7 @@ footer p {
         height: 8vh;
     }
 
-    .profile-image img,
-    .image-placeholder {
+    .profile-image img {
         width: 150px;
         height: 150px;
     }
