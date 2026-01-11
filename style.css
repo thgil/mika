@@ -32,7 +32,7 @@ body {
 }
 
 main {
-    max-width: 600px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 12vh 2rem 8vh;
     flex: 1;
@@ -46,6 +46,8 @@ main {
 /* Profile Section */
 .profile {
     text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .profile-image {
@@ -78,21 +80,97 @@ h1 {
 
 /* Biography */
 .bio {
-    text-align: center;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.bio p {
+/* Language toggle - hidden on desktop */
+.lang-toggle {
+    display: none;
+    justify-content: center;
+    gap: 2rem;
     margin-bottom: 2rem;
-    font-size: 1.05rem;
 }
 
-.bio p:last-child {
-    margin-bottom: 0;
+.lang-btn {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    cursor: pointer;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.lang-btn:hover {
+    color: var(--ink);
+}
+
+.lang-btn.active {
+    color: var(--ink);
+}
+
+.lang-btn.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--ink);
+}
+
+.bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 5rem;
+}
+
+.bio-cell h4:first-child {
+    margin-top: 0;
+}
+
+.bio h4 {
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.bio ul {
+    list-style: none;
+    font-size: 0.9rem;
+}
+
+.bio li {
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+}
+
+.bio li::before {
+    content: "•";
+    color: var(--stone);
+    margin-right: 0.5rem;
+}
+
+.bio .languages {
+    font-size: 0.9rem;
+    color: var(--ink);
 }
 
 /* Services */
 .services {
     text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .services h2 {
@@ -136,6 +214,8 @@ h1 {
 /* Contact */
 .contact {
     text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .contact p {
@@ -166,6 +246,38 @@ footer p {
 }
 
 /* Responsive adjustments */
+@media (max-width: 800px) {
+    .lang-toggle {
+        display: flex;
+    }
+
+    .bio-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .bio-cell {
+        padding-bottom: 1.5rem;
+    }
+
+    /* Hide French by default on mobile */
+    .bio-cell[data-lang="fr"] {
+        display: none;
+    }
+
+    /* Hidden class for toggle */
+    .bio-cell.hidden {
+        display: none;
+    }
+
+    /* Show cells that aren't hidden */
+    .bio-cell:not(.hidden) {
+        display: block;
+    }
+}
+
 @media (max-width: 600px) {
     html {
         font-size: 16px;

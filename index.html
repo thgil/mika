@@ -25,16 +25,75 @@
 
         <!-- Biography -->
         <section class="bio">
-            <p>
-                Born in Kyoto, I have spent fifteen years guiding students
-                through the beauty of the Japanese language. My approach
-                honors tradition while embracing the individual journey
-                of each learner.
-            </p>
-            <p>
-                As a translator, I bridge worlds—transforming not just words,
-                but the essence and feeling that lives between them.
-            </p>
+            <div class="lang-toggle">
+                <button class="lang-btn active" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="fr">Français</button>
+            </div>
+            <div class="bio-grid">
+                <!-- Experience row -->
+                <div class="bio-cell" data-lang="en">
+                    <h4>Experience</h4>
+                    <ul>
+                        <li>English Teacher (Japan) – 5 years</li>
+                        <li>Japanese Teacher (Paris) – since 2024</li>
+                        <li>Translator (JP–EN)</li>
+                    </ul>
+                </div>
+                <div class="bio-cell" data-lang="fr">
+                    <h4>Expérience</h4>
+                    <ul>
+                        <li>Professeure d'anglais (Japon) – 5 ans</li>
+                        <li>Professeure de japonais (Paris) – depuis 2024</li>
+                        <li>Traductrice (JP–EN)</li>
+                    </ul>
+                </div>
+
+                <!-- Classes row -->
+                <div class="bio-cell" data-lang="en">
+                    <h4>Japanese Classes</h4>
+                    <ul>
+                        <li>Preschool / Kids / Adults – private & group</li>
+                        <li>Conversation-focused + grammar support</li>
+                        <li>Beginner → Advanced (JLPT & daily use)</li>
+                        <li>English & French support available</li>
+                    </ul>
+                </div>
+                <div class="bio-cell" data-lang="fr">
+                    <h4>Cours de japonais</h4>
+                    <ul>
+                        <li>Préscolaire / Enfants / Adultes – individuel & groupe</li>
+                        <li>Axé sur la conversation + soutien en grammaire</li>
+                        <li>Débutant → Avancé (JLPT & japonais quotidien)</li>
+                        <li>Support en anglais et français</li>
+                    </ul>
+                </div>
+
+                <!-- Qualifications row -->
+                <div class="bio-cell" data-lang="en">
+                    <h4>Qualifications</h4>
+                    <ul>
+                        <li>Certified Japanese Teacher</li>
+                        <li>Middle & High School English License</li>
+                    </ul>
+                </div>
+                <div class="bio-cell" data-lang="fr">
+                    <h4>Qualifications</h4>
+                    <ul>
+                        <li>Certificat de professeur de japonais</li>
+                        <li>Licence d'enseignement collège & lycée (anglais)</li>
+                    </ul>
+                </div>
+
+                <!-- Languages row -->
+                <div class="bio-cell" data-lang="en">
+                    <h4>Languages</h4>
+                    <p class="languages">Japanese | English | French (learning)</p>
+                </div>
+                <div class="bio-cell" data-lang="fr">
+                    <h4>Langues</h4>
+                    <p class="languages">Japonais | Anglais | Français (en apprentissage)</p>
+                </div>
+            </div>
         </section>
 
         <!-- Ma -->
@@ -83,5 +142,18 @@
     <footer>
         <p>パリ · Paris, France</p>
     </footer>
+
+    <script>
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.dataset.lang;
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.bio-cell').forEach(cell => {
+                    cell.classList.toggle('hidden', cell.dataset.lang !== lang);
+                });
+            });
+        });
+    </script>
 </body>
 </html>
